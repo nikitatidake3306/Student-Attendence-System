@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AttendX — Student Attendance System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-mark">A</span>
+      <span class="logo-text">AttendX</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-page="dashboard">
+        <span class="nav-icon">▣</span> Dashboard
+      </a></li>
+      <li><a href="#" class="nav-link" data-page="add-student">
+        <span class="nav-icon">＋</span> Add Student
+      </a></li>
+      <li><a href="#" class="nav-link" data-page="mark-attendance">
+        <span class="nav-icon">✓</span> Mark Attendance
+      </a></li>
+      <li><a href="#" class="nav-link" data-page="reports">
+        <span class="nav-icon">◈</span> Reports
+      </a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <span id="current-date-sidebar"></span>
+    </div>
+  </nav>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger">☰</button>
+    <span class="mobile-logo">AttendX</span>
+  </header>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="page-sub">Overview of your class attendance</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Students</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-label">Present Today</div>
+          <div class="stat-value" id="stat-present">0</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-label">Absent Today</div>
+          <div class="stat-value" id="stat-absent">0</div>
+        </div>
+        <div class="stat-card muted">
+          <div class="stat-label">Avg Attendance</div>
+          <div class="stat-value" id="stat-avg">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Student List</h2>
+          <input type="text" class="search-box" id="dashboard-search" placeholder="Search by name or roll…" />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="student-table">
+            <thead>
+              <tr>
+                <th>Roll No.</th>
+                <th>Name</th>
+                <th>Attendance %</th>
+                <th>Status Today</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="student-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="student-empty">No students added yet. Go to <strong>Add Student</strong> to get started.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD STUDENT -->
+    <section class="page" id="page-add-student">
+      <div class="page-header">
+        <h1>Add Student</h1>
+        <p class="page-sub">Register a new student to the system</p>
+      </div>
+      <div class="card form-card">
+        <div class="form-group">
+          <label for="student-name">Full Name</label>
+          <input type="text" id="student-name" placeholder="e.g. Arjun Sharma" maxlength="60" />
+          <span class="field-hint">Letters and spaces only</span>
+        </div>
+        <div class="form-group">
+          <label for="student-roll">Roll Number</label>
+          <input type="text" id="student-roll" placeholder="e.g. 2024CS101" maxlength="20" />
+          <span class="field-hint">Must be unique</span>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="add-student-btn">Add Student</button>
+          <button class="btn btn-ghost" id="clear-form-btn">Clear</button>
+        </div>
+        <div class="form-feedback" id="form-feedback"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Recently Added</h2></div>
+        <div class="table-wrap">
+          <table class="data-table" id="recent-table">
+            <thead><tr><th>Roll No.</th><th>Name</th><th>Added On</th><th>Remove</th></tr></thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="recent-empty">No students yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARK ATTENDANCE -->
+    <section class="page" id="page-mark-attendance">
+      <div class="page-header">
+        <h1>Mark Attendance</h1>
+        <p class="page-sub">Record today's attendance for each student</p>
+      </div>
+      <div class="card attendance-controls">
+        <div class="date-picker-wrap">
+          <label for="attendance-date">Date</label>
+          <input type="date" id="attendance-date" />
+        </div>
+        <div class="bulk-actions">
+          <button class="btn btn-sm btn-success" id="mark-all-present">✓ All Present</button>
+          <button class="btn btn-sm btn-danger"  id="mark-all-absent">✗ All Absent</button>
+          <button class="btn btn-sm btn-primary"  id="save-attendance">💾 Save Attendance</button>
+        </div>
+      </div>
+      <div class="attendance-grid" id="attendance-grid"></div>
+      <div class="empty-state" id="attendance-empty" style="display:none">Add students first to mark attendance.</div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="page-reports">
+      <div class="page-header">
+        <h1>Attendance Reports</h1>
+        <p class="page-sub">Detailed records and analytics</p>
+      </div>
+      <div class="card report-filters">
+        <div class="filter-group">
+          <label>Filter by Date</label>
+          <input type="date" id="report-date-filter" />
+          <button class="btn btn-sm btn-ghost" id="clear-date-filter">Clear</button>
+        </div>
+        <div class="filter-group">
+          <label>Search Student</label>
+          <input type="text" id="report-search" placeholder="Name or roll…" />
+        </div>
+        <button class="btn btn-sm btn-primary" id="export-csv">⬇ Export CSV</button>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Attendance Summary</h2></div>
+        <div class="table-wrap">
+          <table class="data-table" id="report-table">
+            <thead>
+              <tr>
+                <th>Roll No.</th><th>Name</th><th>Classes Held</th>
+                <th>Present</th><th>Absent</th><th>Attendance %</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="report-empty">No attendance records found.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Date-wise Log</h2></div>
+        <div class="table-wrap">
+          <table class="data-table" id="log-table">
+            <thead>
+              <tr><th>Date</th><th>Roll No.</th><th>Name</th><th>Status</th></tr>
+            </thead>
+            <tbody id="log-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="log-empty">No records to display.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
